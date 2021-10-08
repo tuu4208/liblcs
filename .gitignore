@@ -1,0 +1,10 @@
+# Build folder
+build
+
+# Visual Studio Code temp folder
+.vscode
+
+# Temp file
+*.swp
+*.un~
+*.~

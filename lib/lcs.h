@@ -1,0 +1,37 @@
+#ifndef __SPP_H__
+#define __SPP_H__
+
+#include "cuda_runtime.h"
+#include "device_launch_parameters.h"
+
+typedef struct TextsArray_t
+{
+    size_t size;
+    wchar_t **texts;
+    size_t *lengths;
+	wchar_t *texts1d;
+}TextsArray; 
+
+extern "C"
+{
+    TextsArray *drop_repeat(TextsArray src, size_t threshold);
+    TextsArray *drop_repeat_batch(TextsArray src, size_t threshold, size_t batch_size);
+	void lcs_texts_to1d(TextsArray *dst);
+	void lcs_texts_to2d(TextsArray *dst);
+	void lcs_texts_clone(TextsArray src, TextsArray *dst);
+    void lcs_gmalloc_texts(TextsArray *dst, size_t size, size_t *lengths);
+    void lcs_gmalloc_table(int **table, size_t size, size_t *lengths);
+    void lcs_gmemcpy_texts(TextsArray *host, TextsArray *device);
+    void lcs_hmemcpy_texts(TextsArray *device, TextsArray *host);
+	void lcs_gfree_texts(TextsArray *dst);
+	void lcs_gfree_table(int **table);
+};
+
+__device__ void lcs_kernel_check_nan(TextsArray dst, int cudaIdx);
+__device__ void lcs_kernel_reset_table(TextsArray dst, int *table, int cudaIdx);
+__device__ void lcs_kernel_get_repeat(TextsArray dst, int *table, int cudaIdx, size_t *max_length, size_t *max_idx);
+__device__ void lcs_kernel_get_rfind(TextsArray dst, int cudaIdx, size_t *max_length, size_t *max_idx);
+__device__ void lcs_kernel_drop_repeat_once(TextsArray dst, int cudaIdx, size_t max_length, size_t max_idx);
+__global__ void lcs_kernel_drop_repeat(TextsArray dst, int *table, size_t threshold);
+
+#endif
