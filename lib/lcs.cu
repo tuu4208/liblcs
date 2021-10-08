@@ -359,8 +359,6 @@ TextsArray *drop_repeat_batch(TextsArray src, size_t threshold, size_t batch_siz
 		for(size_t i = 0; i < num_batch; i++)
 		{
 			printf("Batch #: %ld / %ld\n", i + 1, num_batch);
-			
-
 		}
 	}
 
