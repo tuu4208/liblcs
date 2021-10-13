@@ -1,8 +1,9 @@
 #ifndef __SPP_H__
 #define __SPP_H__
 
-#include "cuda_runtime.h"
-#include "device_launch_parameters.h"
+#include <cuda_runtime.h>
+#include <device_launch_parameters.h>
+#include <pybind11/pybind11.h>
 
 typedef struct TextsArray_t
 {
