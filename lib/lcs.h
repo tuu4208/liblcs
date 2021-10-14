@@ -4,7 +4,7 @@
 #include <cuda_runtime.h>
 #include <device_launch_parameters.h>
 
-#define PYBIND11_MODULE_NAME lcs
+#define PYBIND11_MODULE_NAME pylcs
 
 typedef struct TextsArray_t
 {
@@ -14,21 +14,18 @@ typedef struct TextsArray_t
     wchar_t *texts1d;
 } TextsArray;
 
-extern "C"
-{
-    TextsArray *drop_repeat(TextsArray src, size_t threshold);
-    TextsArray *drop_repeat_batch(TextsArray src, size_t threshold,
-                                  size_t batch_size);
-    void lcs_texts_to1d(TextsArray *dst);
-    void lcs_texts_to2d(TextsArray *dst);
-    void lcs_texts_clone(TextsArray src, TextsArray *dst);
-    void lcs_gmalloc_texts(TextsArray *dst, size_t size, size_t *lengths);
-    void lcs_gmalloc_table(int **table, size_t size, size_t *lengths);
-    void lcs_gmemcpy_texts(TextsArray *host, TextsArray *device);
-    void lcs_hmemcpy_texts(TextsArray *device, TextsArray *host);
-    void lcs_gfree_texts(TextsArray *dst);
-    void lcs_gfree_table(int **table);
-};
+TextsArray *drop_repeat(TextsArray src, size_t threshold);
+TextsArray *drop_repeat_batch(TextsArray src, size_t threshold,
+                              size_t batch_size);
+void lcs_texts_to1d(TextsArray *dst);
+void lcs_texts_to2d(TextsArray *dst);
+void lcs_texts_clone(TextsArray src, TextsArray *dst);
+void lcs_gmalloc_texts(TextsArray *dst, size_t size, size_t *lengths);
+void lcs_gmalloc_table(int **table, size_t size, size_t *lengths);
+void lcs_gmemcpy_texts(TextsArray *host, TextsArray *device);
+void lcs_hmemcpy_texts(TextsArray *device, TextsArray *host);
+void lcs_gfree_texts(TextsArray *dst);
+void lcs_gfree_table(int **table);
 
 __device__ void lcs_kernel_check_nan(TextsArray dst, int cudaIdx);
 __device__ void lcs_kernel_reset_table(TextsArray dst, int *table, int cudaIdx);
