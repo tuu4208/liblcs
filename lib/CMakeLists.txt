@@ -10,7 +10,7 @@ set(PYBIND11_MODULE_NAME py${PROJECT_NAME})
 # Compile setting
 set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -Wall -fPIC")
 set(CMAKE_C_FLAGS_RELEASE "-O3")
-set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -fPIC")
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -fPIC -std=c++11")
 set(CMAKE_CXX_FLAGS_RELEASE "-O3")
 
 # Set default build option
