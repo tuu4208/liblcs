@@ -3,15 +3,23 @@
 
 #include <cuda_runtime.h>
 #include <device_launch_parameters.h>
+#include <string>
+#include <vector>
 
 #define PYBIND11_MODULE_NAME pylcs
 
 typedef struct TextsArray_t
 {
+    TextsArray_t() {}
+    TextsArray_t(const std::vector<std::wstring> &list_str);
+    std::vector<std::wstring> get_texts();
+    std::vector<size_t> get_lengths();
+    std::wstring __repr__();
+    std::wstring __getitem__(size_t index);
     size_t size;
-    wchar_t **texts;
-    size_t *lengths;
-    wchar_t *texts1d;
+    wchar_t **texts = nullptr;
+    size_t *lengths = nullptr;
+    wchar_t *texts1d = nullptr;
 } TextsArray;
 
 TextsArray &drop_repeat(TextsArray src, size_t threshold);
