@@ -3,7 +3,8 @@
 
 #include <cuda_runtime.h>
 #include <device_launch_parameters.h>
-#include <pybind11/pybind11.h>
+
+#define PYBIND11_MODULE_NAME lcs
 
 typedef struct TextsArray_t
 {
