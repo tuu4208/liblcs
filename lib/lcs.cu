@@ -324,7 +324,7 @@ void lcs_texts_clone(TextsArray src, TextsArray *dst)
     lcs_texts_to1d(dst);
 }
 
-TextsArray *drop_repeat(TextsArray src, size_t threshold)
+TextsArray *drop_repeat_ptr(TextsArray src, size_t threshold)
 {
     size_t thread = (src.size >= 1024) ? 1024 : src.size;
     size_t block =
@@ -351,12 +351,12 @@ TextsArray *drop_repeat(TextsArray src, size_t threshold)
     return dst;
 }
 
-TextsArray *drop_repeat_batch(TextsArray src, size_t threshold,
+TextsArray *drop_repeat_batch_ptr(TextsArray src, size_t threshold,
                               size_t batch_size)
 {
     TextsArray *dst = nullptr;
     if (batch_size == 1)
-        dst = drop_repeat(src, threshold);
+        dst = drop_repeat_ptr(src, threshold);
 
     else if (batch_size > 1)
     {
