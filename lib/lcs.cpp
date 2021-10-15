@@ -42,6 +42,20 @@ std::vector<size_t> TextsArray::get_lengths()
     return ret;
 }
 
+std::wstring TextsArray::__repr__()
+{
+    std::wstring ret;
+    std::vector<std::wstring> texts = get_texts();
+
+    ret = L"[";
+    for (size_t i = 0; i < texts.size(); i++)
+        ret += (i < texts.size() - 1) ? texts[i] + L", " : texts[i] + L"]";
+
+    return ret;
+}
+
+std::wstring TextsArray::__getitem__(size_t key) { return get_texts()[key]; }
+
 TextsArray &drop_repeat(TextsArray src, size_t threshold)
 {
     TextsArray *dst = drop_repeat_ptr(src, threshold);

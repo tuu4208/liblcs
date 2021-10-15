@@ -15,7 +15,7 @@ typedef struct TextsArray_t
     std::vector<std::wstring> get_texts();
     std::vector<size_t> get_lengths();
     std::wstring __repr__();
-    std::wstring __getitem__(size_t index);
+    std::wstring __getitem__(size_t key);
     size_t size;
     wchar_t **texts = nullptr;
     size_t *lengths = nullptr;
