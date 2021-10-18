@@ -7,19 +7,17 @@ set(CMAKE_BUILD_TYPE Release)
 # Include subdirectories
 include_directories(${DEPS_PATHS})
 
-# Find other dependences
-# set(OpenCV_STATIC OFF CACHE BOOL "Using OpenCV static linking library")
-# find_package(OpenCV REQUIRED)
-# include_directories(${OpenCV_INCLUDE_DIRS})
-
 set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} ${CMAKE_CURRENT_SOURCE_DIR}/cmake)
 
+# Find CUDA
 set(CUDA_STATIC OFF CACHE BOOL "Using CUDA static linking library")
 find_package(CUDA REQUIRED)
 include_directories(${CUDA_INCLUDE_DIRS})
 
-# find_package(Serialport REQUIRED)
-# include_directories(${SERIALPORT_INCLUDE_DIR})
+# Find python & pybind11
+find_package(Python COMPONENTS Interpreter Development REQUIRED)
+find_package(pybind11 CONFIG REQUIRED)
+include_directories(${Python_INCLUDE_DIRS})
 
 # Add subdirectory
 foreach(DEPS_PATH ${DEPS_PATHS})
