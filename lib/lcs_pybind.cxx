@@ -1,3 +1,4 @@
+#include <pybind11/iostream.h>
 #include <pybind11/pybind11.h>
 #include <pybind11/stl.h>
 #include "lcs.h"
@@ -14,13 +15,14 @@ PYBIND11_MODULE(PYBIND11_MODULE_NAME, m)
     pybind11::class_<TextsArray>(m, "TextsArray")
         .def(pybind11::init<const std::vector<std::wstring>>(),
              "Return a TextsArray contain the text array from list of str.\n\n"
-             "Parameters\n----------\n\n"
-             "list_of_str : list[str]\n\tOnly valid list[str] is acceptable.\n"
+             "Parameters\n----------\n"
+             "list_of_str : list[str]\n\t\tOnly valid list[str] is "
+             "acceptable.\n\n"
              "Examples\n--------\n"
              ">>> a = pylcs.TextsArray(['abcdefg', 'hijkl', 'mnop'])\n"
-             ">>> a\n'['abcdefg', 'hijkl', 'mnop']'\n\n"
+             ">>> a\n['abcdefg', 'hijkl', 'mnop']\n\n"
              ">>> b = pylcs.TextsArray(['qrstuv', 'wxyz'])\n"
-             ">>> b\n'['qrstuv', 'wxyz']'\n\n",
+             ">>> b\n['qrstuv', 'wxyz']\n\n",
              pybind11::arg("list_of_str"))
         .def_readonly("size", &TextsArray::size,
                       "Return an int representing number of texts.\n\n"
@@ -71,16 +73,23 @@ PYBIND11_MODULE(PYBIND11_MODULE_NAME, m)
              ">>> b = pylcs.TextsArray(['qrstuv', 'wxyz'])\n"
              ">>> b[0]\n'qrstuv'\n\n",
              pybind11::arg("key"));
-    m.def("drop_repeat", &drop_repeat,
+    m.def("drop_repeat",
+          [](TextsArray src, size_t threshold) {
+              pybind11::scoped_ostream_redirect recout(
+                  std::cout, pybind11::module::import("sys").attr("stdout"));
+              pybind11::scoped_ostream_redirect recerr(
+                  std::cerr, pybind11::module::import("sys").attr("stderr"));
+              return drop_repeat(src, threshold);
+          },
           "Return a TextsArray representing the result from dropping repeated "
           "for longest common "
           "substring.\n\n"
-          "Parameters\n----------\n\n"
+          "Parameters\n----------\n"
           "src : TextsArray object\n\tOnly valid TextsArray is acceptable.\n"
           "\tThat is input texts array to making dropping repeated.\n"
           "threshold: Int type\n\tOnly int is acceptable.\n"
           "\tThat is threshold determine minimux length of longest common "
-          "substring.\n"
+          "substring.\n\n"
           "See Also\n--------\n"
           "TextsArray : The result from dropping repeated for longest common "
           "substring.\n\n"
@@ -88,7 +97,7 @@ PYBIND11_MODULE(PYBIND11_MODULE_NAME, m)
           ">>> a = pylcs.TextsArray(['longest longest', 'common common', 'sub "
           "string sub string'])\n"
           ">>> b = pylcs.drop_repeat(a, 5)\n"
-          ">>> print(b)\n'['longest ', 'common ', 'sub string ']'\n\n",
+          ">>> print(b)\n['longest ', 'common ', 'sub string ']\n\n",
           pybind11::arg("src"), pybind11::arg("threshold"));
     m.def("drop_repeat_batch", &drop_repeat_batch,
           "Batching drop repeat for longest common substring");
