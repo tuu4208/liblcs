@@ -28,6 +28,8 @@ TextsArray &drop_repeat_batch(TextsArray src, size_t threshold,
 TextsArray *drop_repeat_ptr(TextsArray src, size_t threshold);
 TextsArray *drop_repeat_batch_ptr(TextsArray src, size_t threshold,
                                   size_t batch_size);
+std::string cuda_get_alloc_error(cudaError_t cudaStatus, uint64_t size);
+
 void lcs_texts_to1d(TextsArray *dst);
 void lcs_texts_to2d(TextsArray *dst);
 void lcs_texts_clone(TextsArray src, TextsArray *dst);
