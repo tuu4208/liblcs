@@ -199,7 +199,7 @@ void lcs_gmalloc_table(int **table, size_t size, size_t *lengths)
     {
         std::string error =
             std::string("Allocate array failed (longest common substring).\n") +
-			cuda_get_alloc_error(cudaStatus, total * sizeof(int));
+            cuda_get_alloc_error(cudaStatus, total * sizeof(int));
         throw std::runtime_error(error.c_str());
     }
 }
@@ -215,7 +215,7 @@ void lcs_gmalloc_texts(TextsArray *dst, size_t size, size_t *lengths)
     {
         std::string error =
             std::string("Allocate array failed (TextsArray length).\n") +
-			cuda_get_alloc_error(cudaStatus, total * sizeof(int));
+            cuda_get_alloc_error(cudaStatus, size * sizeof(size_t));
         throw std::runtime_error(error.c_str());
     }
 
@@ -225,7 +225,7 @@ void lcs_gmalloc_texts(TextsArray *dst, size_t size, size_t *lengths)
     {
         std::string error =
             std::string("Allocate array failed (TextsArray).\n") +
-			cuda_get_alloc_error(cudaStatus, total * sizeof(int));
+            cuda_get_alloc_error(cudaStatus, (total + 1) * sizeof(wchar_t));
         throw std::runtime_error(error.c_str());
     }
 }
@@ -243,9 +243,12 @@ void lcs_gmemcpy_texts(TextsArray *host, TextsArray *device)
                    device->size * sizeof(size_t), cudaMemcpyHostToDevice);
     if (cudaStatus != cudaSuccess)
     {
-        throw std::runtime_error(
-            "CUDA memory copy from host to device failed (TextsArray "
-            "lengths).");
+        std::string error =
+            std::string(
+                "CUDA memory copy from host to device failed (TextsArray "
+                "lengths).\n") +
+            CUDA_ERROR(cudaStatus);
+        throw std::runtime_error(error.c_str());
     }
 
     cudaStatus =
@@ -253,8 +256,11 @@ void lcs_gmemcpy_texts(TextsArray *host, TextsArray *device)
                    (total + 1) * sizeof(wchar_t), cudaMemcpyHostToDevice);
     if (cudaStatus != cudaSuccess)
     {
-        throw std::runtime_error(
-            "CUDA memory copy from host to device failed (TextsArray).");
+        std::string error =
+            std::string(
+                "CUDA memory copy from host to device failed (TextsArray).\n") +
+            CUDA_ERROR(cudaStatus);
+        throw std::runtime_error(error.c_str());
     }
 }
 
@@ -271,9 +277,12 @@ void lcs_hmemcpy_texts(TextsArray *device, TextsArray *host)
                    device->size * sizeof(size_t), cudaMemcpyDeviceToHost);
     if (cudaStatus != cudaSuccess)
     {
-        throw std::runtime_error(
-            "CUDA memory copy from device to host failed (TextsArray "
-            "lengths).");
+        std::string error =
+            std::string(
+                "CUDA memory copy from device to host failed (TextsArray "
+                "lengths).\n") +
+            CUDA_ERROR(cudaStatus);
+        throw std::runtime_error(error.c_str());
     }
 
     for (size_t i = 0; i < host->size; i++) total += host->lengths[i];
@@ -284,8 +293,11 @@ void lcs_hmemcpy_texts(TextsArray *device, TextsArray *host)
                    (total + 1) * sizeof(wchar_t), cudaMemcpyDeviceToHost);
     if (cudaStatus != cudaSuccess)
     {
-        throw std::runtime_error(
-            "CUDA memory copy from device to host failed (TextsArray).");
+        std::string error =
+            std::string(
+                "CUDA memory copy from device to host failed (TextsArray).\n") +
+            CUDA_ERROR(cudaStatus);
+        throw std::runtime_error(error.c_str());
     }
 }
 
@@ -296,14 +308,20 @@ void lcs_gfree_texts(TextsArray *dst)
     cudaStatus = cudaFree(dst->lengths);
     if (cudaStatus != cudaSuccess)
     {
-        throw std::runtime_error(
-            "CUDA memory free array failed (TextsArray length).");
+        std::string error =
+            std::string(
+                "CUDA memory free array failed (TextsArray length).\n") +
+            CUDA_ERROR(cudaStatus);
+        throw std::runtime_error(error.c_str());
     }
 
     cudaStatus = cudaFree(dst->texts1d);
     if (cudaStatus != cudaSuccess)
     {
-        throw std::runtime_error("CUDA memory free array failed (TextsArray).");
+        std::string error =
+            std::string("CUDA memory free array failed (TextsArray).\n") +
+            CUDA_ERROR(cudaStatus);
+        throw std::runtime_error(error.c_str());
     }
 }
 
@@ -314,8 +332,11 @@ void lcs_gfree_table(int **table)
     cudaStatus = cudaFree(*table);
     if (cudaStatus != cudaSuccess)
     {
-        throw std::runtime_error(
-            "CUDA memory free array failed (longest common substring).");
+        std::string error =
+            std::string(
+                "CUDA memory free array failed (longest common substring).\n") +
+            CUDA_ERROR(cudaStatus);
+        throw std::runtime_error(error.c_str());
     }
 }
 
