@@ -1,6 +1,6 @@
 # Use docker image from private dockerhub
 image:
-  name: pytorch:wensheng_env
+  name: tuu4208/transformers_bert_cuda_10.0:pytorch-1.5-cu101
 
 # Default 4 stage order
 stages:
