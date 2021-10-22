@@ -1,6 +1,4 @@
 # Use docker image from private dockerhub
-image:
-  name: gitlab/gitlab-runner
 
 # Default 4 stage order
 stages:
