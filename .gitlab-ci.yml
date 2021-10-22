@@ -1,6 +1,6 @@
 # Use docker image from private dockerhub
 image:
-  name: tuu4208/transformers_bert_cuda_10.0:pytorch-1.5-cu101
+  name: gitlab/gitlab-runner
 
 # Default 4 stage order
 stages:
