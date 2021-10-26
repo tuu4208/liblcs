@@ -31,7 +31,7 @@ build:
   # Keep built binaries (expire in 1 day)
   artifacts:
     paths:
-      - build/
+      - build/install
     expire_in: 1 day
 
 # Test task for project
