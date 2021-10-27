@@ -1,0 +1,65 @@
+# Use docker image from private dockerhub
+
+# Default 4 stage order
+stages:
+  - build
+  - test
+  - deploy
+  - production
+
+# Set before and after script
+before_script:
+  - echo "Do these things before 'build' and 'test'."
+  - git submodule update --init
+  - echo "before_script Done."
+
+after_script:
+  - echo "Do these things after 'build and 'test'."
+  - echo "after_script Done."
+
+# Build task for project
+build:
+  stage: build
+
+  # Run build stage script
+  script:
+    - mkdir build
+    - cd build
+    - cmake -DCMAKE_CUDA_COMPILER=/usr/local/cuda/bin/nvcc -DBUILD_SHARED_LIBS=ON -DBUILD_TEST=ON ..
+    - make install
+
+  # Keep built binaries (expire in 1 day)
+  artifacts:
+    paths:
+      - build/install
+    expire_in: 1 day
+
+# Test task for project
+test_cpp:
+  stage: test
+
+  # Run test stage script for c++
+  script:
+    - cd build/install
+    - ./bin/test_drop_repeat
+
+test_py:
+  stage: test
+
+  # Run test stage script for c++
+  script:
+    - python3 -c "import pylcs; print(pylcs.TextsArray(['test in', ' git labci']))"
+
+# Deploy task for project
+deploy:
+  stage: deploy
+
+  script:
+    - echo "Deploy nothing in this project."
+
+# Production from deploy
+production:
+  stage: production
+
+  script:
+    - echo "Production from deploy"
