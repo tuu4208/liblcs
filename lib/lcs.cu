@@ -378,9 +378,9 @@ TextsArray *drop_repeat_ptr(TextsArray src, size_t threshold)
               << std::endl;
     std::cout << "BlockDim: " << block << ", ThreadDim: " << thread
               << std::endl;
-    lcs_gmalloc_table(&table, src.size, src.lengths);
     lcs_gmalloc_texts(&dst_gpu, src.size, src.lengths);
     lcs_gmemcpy_texts(&src, &dst_gpu);
+    lcs_gmalloc_table(&table, src.size, src.lengths);
 
     lcs_kernel_drop_repeat<<<block_per_grid, thread_per_block>>>(dst_gpu, table,
                                                                  threshold);
@@ -389,10 +389,11 @@ TextsArray *drop_repeat_ptr(TextsArray src, size_t threshold)
     lcs_texts_to2d(dst);
     lcs_gfree_texts(&dst_gpu);
     lcs_gfree_table(&table);
+	cudaDeviceReset();
     return dst;
 }
 
-TextsArray *drop_repeat_batch_ptr(TextsArray src, size_t threshold,
+TextsArray *drop_repeat_ptr(TextsArray src, size_t threshold,
                                   size_t batch_size)
 {
     TextsArray *dst = nullptr;

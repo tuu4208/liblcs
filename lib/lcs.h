@@ -23,11 +23,10 @@ typedef struct TextsArray_t
 } TextsArray;
 
 TextsArray &drop_repeat(TextsArray src, size_t threshold);
-TextsArray &drop_repeat_batch(TextsArray src, size_t threshold,
-                              size_t batch_size);
+TextsArray &drop_repeat(TextsArray src, size_t threshold, size_t batch_size);
 TextsArray *drop_repeat_ptr(TextsArray src, size_t threshold);
-TextsArray *drop_repeat_batch_ptr(TextsArray src, size_t threshold,
-                                  size_t batch_size);
+TextsArray *drop_repeat_ptr(TextsArray src, size_t threshold,
+                            size_t batch_size);
 std::string cuda_get_alloc_error(cudaError_t cudaStatus, uint64_t size);
 std::string CUDA_ERROR(cudaError_t cudaStatus);
 
