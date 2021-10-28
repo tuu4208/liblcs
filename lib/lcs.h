@@ -35,6 +35,7 @@ void lcs_texts_to2d(TextsArray *dst);
 void lcs_texts_clone(TextsArray src, TextsArray *dst);
 void lcs_gmalloc_texts(TextsArray *dst, size_t size, size_t *lengths);
 void lcs_gmalloc_table(int **table, size_t size, size_t *lengths);
+void lcs_hmalloc_texts(TextsArray *dst, size_t size, size_t *lengths);
 void lcs_gmemcpy_texts(TextsArray *host, TextsArray *device);
 void lcs_hmemcpy_texts(TextsArray *device, TextsArray *host);
 void lcs_gfree_texts(TextsArray *dst);
