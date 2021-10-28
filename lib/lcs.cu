@@ -374,10 +374,8 @@ TextsArray *drop_repeat_ptr(TextsArray src, size_t threshold)
     TextsArray dst_gpu;
     int *table;
 
-    std::cout << "Size: " << src.size << ", threshold: " << threshold
-              << std::endl;
-    std::cout << "BlockDim: " << block << ", ThreadDim: " << thread
-              << std::endl;
+    std::cout << "Size: " << src.size
+              << ", BlockDim: " << block << ", ThreadDim: " << thread << std::flush;
     lcs_gmalloc_texts(&dst_gpu, src.size, src.lengths);
     lcs_gmemcpy_texts(&src, &dst_gpu);
     lcs_gmalloc_table(&table, src.size, src.lengths);
@@ -415,10 +413,10 @@ TextsArray *drop_repeat_ptr(TextsArray src, size_t threshold, size_t batch_size)
                                                        : src.size - 1;
         if (start >= src.size) break;
 
-        std::cout << "Batch #: " << std::setw(5) << i + 1 << " / "
-                  << std::setw(5) << num_batch
-                  << ", global ID: " << std::setw(8) << start << " -> "
-                  << std::setw(8) << end << std::endl;
+        std::cout << "\rBatch #: " << std::setw(3) << i + 1 << " / "
+                  << std::setw(3) << num_batch
+                  << ", Global ID: " << std::setw(5) << start << " -> "
+                  << std::setw(5) << end << ", \t";
 
         TextsArray *mini_batch = (TextsArray *)malloc(sizeof(TextsArray));
         TextsArray *mini_batch_dst = (TextsArray *)malloc(sizeof(TextsArray));
