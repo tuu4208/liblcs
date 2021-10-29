@@ -153,10 +153,7 @@ void lcs_texts_to1d(TextsArray *dst)
     uint64_t total = 0;
     for (size_t i = 0; i < dst->size; i++) total += dst->lengths[i];
 
-    if (dst->texts1d == nullptr || wcslen(dst->texts1d) != total + 1)
-    {
-        dst->texts1d = (wchar_t *)malloc((total + 1) * sizeof(wchar_t));
-    }
+    dst->texts1d = (wchar_t *)malloc((total + 1) * sizeof(wchar_t));
 
     size_t idx = 0;
     for (size_t i = 0; i < dst->size; i++)
@@ -167,9 +164,6 @@ void lcs_texts_to1d(TextsArray *dst)
 
 void lcs_texts_to2d(TextsArray *dst)
 {
-    uint64_t total = 0;
-    for (size_t i = 0; i < dst->size; i++) total += dst->lengths[i];
-
     if (dst->texts == nullptr)
     {
         dst->texts = (wchar_t **)malloc(dst->size * sizeof(wchar_t *));
@@ -349,7 +343,7 @@ void lcs_hmalloc_texts(TextsArray *dst, size_t size, size_t *lengths)
 
     for (size_t i = 0; i < dst->size; i++)
     {
-        dst->texts[i] = (wchar_t *)malloc(lengths[i] * sizeof(wchar_t));
+        dst->texts[i] = (wchar_t *)malloc((lengths[i] + 1) * sizeof(wchar_t));
         dst->lengths[i] = lengths[i];
     }
 }
@@ -375,7 +369,8 @@ TextsArray *drop_repeat_ptr(TextsArray src, size_t threshold)
     int *table;
 
     std::cout << "Size: " << src.size
-              << ", BlockDim: " << block << ", ThreadDim: " << thread << std::flush;
+              << ", BlockDim: " << block << ", ThreadDim: " << thread << std::endl;
+    lcs_texts_to1d(&src);
     lcs_gmalloc_texts(&dst_gpu, src.size, src.lengths);
     lcs_gmemcpy_texts(&src, &dst_gpu);
     lcs_gmalloc_table(&table, src.size, src.lengths);
@@ -383,6 +378,7 @@ TextsArray *drop_repeat_ptr(TextsArray src, size_t threshold)
     lcs_kernel_drop_repeat<<<block_per_grid, thread_per_block>>>(dst_gpu, table,
                                                                  threshold);
 
+	lcs_hmalloc_texts(dst, src.size, src.lengths);
     lcs_hmemcpy_texts(&dst_gpu, dst);
     lcs_texts_to2d(dst);
     lcs_gfree_texts(&dst_gpu);
@@ -394,15 +390,7 @@ TextsArray *drop_repeat_ptr(TextsArray src, size_t threshold)
 TextsArray *drop_repeat_ptr(TextsArray src, size_t threshold, size_t batch_size)
 {
     TextsArray *dst = (TextsArray *)malloc(sizeof(TextsArray));
-    if (batch_size <= 0)
-        std::runtime_error("Invalid batch size <= 0");
-    else if (batch_size == 1)
-    {
-        dst = drop_repeat_ptr(src, threshold);
-        return dst;
-    }
-
-    size_t num_batch = src.size / batch_size + 1;
+    size_t num_batch = (src.size % batch_size != 0) ? src.size / batch_size + 1 : src.size / batch_size;
     lcs_hmalloc_texts(dst, src.size, src.lengths);
     lcs_texts_clone(src, dst);
 
@@ -413,20 +401,19 @@ TextsArray *drop_repeat_ptr(TextsArray src, size_t threshold, size_t batch_size)
                                                        : src.size - 1;
         if (start >= src.size) break;
 
-        std::cout << "\rBatch #: " << std::setw(3) << i + 1 << " / "
+        std::cout << "Batch #: " << std::setw(3) << i + 1 << " / "
                   << std::setw(3) << num_batch
                   << ", Global ID: " << std::setw(5) << start << " -> "
                   << std::setw(5) << end << ", \t";
 
         TextsArray *mini_batch = (TextsArray *)malloc(sizeof(TextsArray));
-        TextsArray *mini_batch_dst = (TextsArray *)malloc(sizeof(TextsArray));
         lcs_hmalloc_texts(mini_batch, end - start + 1, &src.lengths[start]);
 
         for (size_t r = 0; r < mini_batch->size; r++)
             for (size_t c = 0; c < mini_batch->lengths[r]; c++)
                 mini_batch->texts[r][c] = dst->texts[start + r][c];
 
-        mini_batch_dst = drop_repeat_ptr(*mini_batch, threshold);
+        TextsArray *mini_batch_dst = drop_repeat_ptr(*mini_batch, threshold);
 
         for (size_t r = 0; r < mini_batch->size; r++)
             for (size_t c = 0; c < mini_batch->lengths[r]; c++)
