@@ -74,12 +74,12 @@ PYBIND11_MODULE(PYBIND11_MODULE_NAME, m)
              ">>> b[0]\n'qrstuv'\n\n",
              pybind11::arg("key"));
     m.def("drop_repeat",
-          [](TextsArray src, size_t threshold) {
+          [](const std::vector<std::wstring> list_str, size_t threshold) {
               pybind11::scoped_ostream_redirect recout(
                   std::cout, pybind11::module::import("sys").attr("stdout"));
               pybind11::scoped_ostream_redirect recerr(
                   std::cerr, pybind11::module::import("sys").attr("stderr"));
-              return drop_repeat(src, threshold);
+              return drop_repeat(list_str, threshold);
           },
           "Return a TextsArray representing the result from dropping repeated "
           "for longest common "
@@ -98,17 +98,18 @@ PYBIND11_MODULE(PYBIND11_MODULE_NAME, m)
           "string sub string'])\n"
           ">>> b = pylcs.drop_repeat(a, 5)\n"
           ">>> print(b)\n['longest ', 'common ', 'sub string ']\n\n",
-          pybind11::arg("src"), pybind11::arg("threshold"));
+          pybind11::arg("list_str"), pybind11::arg("threshold"));
     m.def("drop_repeat",
-          [](TextsArray src, size_t threshold, size_t batch_size) {
+          [](const std::vector<std::wstring> list_str, size_t threshold,
+             size_t batch_size) {
               pybind11::scoped_ostream_redirect recout(
                   std::cout, pybind11::module::import("sys").attr("stdout"));
               pybind11::scoped_ostream_redirect recerr(
                   std::cerr, pybind11::module::import("sys").attr("stderr"));
-              return drop_repeat(src, threshold, batch_size);
+              return drop_repeat(list_str, threshold, batch_size);
           },
           "Return a TextsArray representing the result from dropping repeatd "
           "for longest common substring using batch in gpu.\n\n",
-          pybind11::arg("src"), pybind11::arg("threshold"),
+          pybind11::arg("list_str"), pybind11::arg("threshold"),
           pybind11::arg("batch_size"));
 }
