@@ -22,8 +22,11 @@ typedef struct TextsArray_t
     wchar_t *texts1d = nullptr;
 } TextsArray;
 
-TextsArray &drop_repeat(TextsArray src, size_t threshold);
-TextsArray &drop_repeat(TextsArray src, size_t threshold, size_t batch_size);
+const std::vector<std::wstring> &drop_repeat(
+    const std::vector<std::wstring> &list_str, size_t threshold);
+const std::vector<std::wstring> &drop_repeat(
+    const std::vector<std::wstring> &list_str, size_t threshold,
+    size_t batch_size);
 TextsArray *drop_repeat_ptr(TextsArray src, size_t threshold);
 TextsArray *drop_repeat_ptr(TextsArray src, size_t threshold,
                             size_t batch_size);
