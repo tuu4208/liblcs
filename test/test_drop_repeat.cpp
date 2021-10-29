@@ -23,7 +23,7 @@ int main()
         printf("Idx: %ld, length: %ld, text: %ls\n", i, textsArray.lengths[i],
                textsArray.texts[i]);
     }
-    drop_repeat(textsArray, 50);
+    drop_repeat(textsArray.get_texts(), 50);
 
     return 0;
 }
