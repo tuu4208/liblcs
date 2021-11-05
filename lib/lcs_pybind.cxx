@@ -112,4 +112,11 @@ PYBIND11_MODULE(PYBIND11_MODULE_NAME, m)
           "for longest common substring using batch in gpu.\n\n",
           pybind11::arg("list_str"), pybind11::arg("threshold"),
           pybind11::arg("batch_size"));
+#ifdef VERSION_INFO
+#define STRINGIFY(x) #x
+#define MACRO_STR(x) STRINGIFY(x)
+    m.attr("__version__") = MACRO_STR(VERSION_INFO);
+#else
+    m.attr("__version__") = "dev";
+#endif
 }

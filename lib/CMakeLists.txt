@@ -31,7 +31,7 @@ if(CMAKE_BUILD_TYPE MATCHES Debug)
 endif()
 
 if(VERSION_INFO)
-	add_definitions(-DVERSION_INFO)
+	add_definitions(-DVERSION_INFO=${VERSION_INFO})
 endif()
 
 # Include directory
