@@ -6,6 +6,11 @@
  - CMake 3.10.2+
  - CMake Curse GUI
  - CUDA library 10.0+
+ 
+### Install Package
+```bash
+pip install git+https://gitlab.devpack.cc/Wensheng_Chen/liblcs.git
+```
 
 ### Build Project
 ```bash
