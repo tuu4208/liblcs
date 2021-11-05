@@ -6,8 +6,6 @@ set(PROJECT_LANGUAGE C CXX CUDA)
 set(PROJECT_HEADERS ${CMAKE_CURRENT_SOURCE_DIR}/lcs.h)
 set(PROJECT_DEPS pybind11::module ${CUDA_LIBS})
 set(PYBIND11_MODULE_NAME py${PROJECT_NAME})
-set(CMAKE_PYLIB_PREFIX_PATH /usr/local/lib CACHE STRING "Installation for python shared library directory")
-set(CMAKE_PYMOD_PREFIX_PATH ${Python_SITELIB} CACHE STRING "Installation for python dist package directory")
 
 # Compile setting
 set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -Wall -fPIC")
@@ -30,6 +28,10 @@ project(${PROJECT_NAME} ${PROJECT_LANGUAGE})
 # Add definition
 if(CMAKE_BUILD_TYPE MATCHES Debug)
 	add_definitions(-DDEBUG)
+endif()
+
+if(VERSION_INFO)
+	add_definitions(-DVERSION_INFO)
 endif()
 
 # Include directory
@@ -62,8 +64,8 @@ endif()
 
 # Build pybind11 module
 set(PROJECT_DEPS ${PROJECT_NAME} ${PROJECT_DEPS})
-pybind11_add_module(${PYBIND11_MODULE_NAME} ${PYBIND11_MODULE_SRCS})
-target_link_libraries(${PYBIND11_MODULE_NAME} PRIVATE ${PROJECT_NAME})
+pybind11_add_module(${PYBIND11_MODULE_NAME} ${PYBIND11_MODULE_SRCS} ${PROJECT_SRCS})
+target_link_libraries(${PYBIND11_MODULE_NAME} PRIVATE ${PROJECT_NAME} ${PROJECT_DEPS})
 
 # Install
 install(TARGETS ${PROJECT_NAME}
@@ -75,9 +77,7 @@ install(TARGETS ${PROJECT_NAME}
 install(FILES ${PROJECT_HEADERS}
 	DESTINATION "${CMAKE_INSTALL_PREFIX}/include"
 	)
-
-# Install library to system for python module
 install(TARGETS ${PYBIND11_MODULE_NAME} 
-	ARCHIVE DESTINATION "${CMAKE_PYLIB_PREFIX_PATH}/lib"
-	LIBRARY DESTINATION "${CMAKE_PYLIB_PREFIX_PATH}/lib"
+	ARCHIVE DESTINATION "${CMAKE_INSTALL_PREFIX}/lib"
+	LIBRARY DESTINATION "${CMAKE_INSTALL_PREFIX}/lib"
 	)
