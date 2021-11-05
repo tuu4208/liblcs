@@ -14,8 +14,8 @@ set(CUDA_STATIC OFF CACHE BOOL "Using CUDA static linking library")
 find_package(CUDA REQUIRED)
 include_directories(${CUDA_INCLUDE_DIRS})
 
-# Find python & pybind11
-find_package(Python COMPONENTS Interpreter Development REQUIRED)
+# Find python interpreter & pybind11
+find_package(PythonInterp REQUIRED)
 find_package(pybind11 CONFIG REQUIRED)
 include_directories(${Python_INCLUDE_DIRS})
 

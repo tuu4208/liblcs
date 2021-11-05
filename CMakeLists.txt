@@ -13,8 +13,8 @@ set(PROJECT_LANGUAGE C CXX)
 
 # Environment variables
 set(CMAKE_INSTALL_PREFIX "${CMAKE_BINARY_DIR}/install" CACHE PATH "Installation directory")
-option(BUILD_TEST "Enable building test" OFF)
-option(BUILD_SHARED_LIBS "Build shared library" OFF)
+option(BUILD_TEST "Enable building test" ON)
+option(BUILD_SHARED_LIBS "Build shared library" ON)
 
 set(CMAKE_CONFIGURATION_TYPES "Debug;Release" CACHE STRING "Build configure" FORCE)
 if(DEFINED CMAKE_BUILD_TYPE)
