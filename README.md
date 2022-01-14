@@ -1,11 +1,10 @@
 # Longest Common Substring by CUDA-C
 ---
-
-### Dependancy
  - GCC 7.5.0+
  - CMake 3.10.2+
  - CMake Curse GUI
  - CUDA library 10.0+
+ - PyBind11 dev 2.0.0+
  
 ### Install Package
 ```bash
