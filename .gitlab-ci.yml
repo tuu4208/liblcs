@@ -52,7 +52,7 @@ test_py:
   tags:
     - "CUDA"
 
-  # Run test stage script for c++
+  # Run test stage script for python3
   script:
     - python3 -c "import pylcs; print(pylcs.TextsArray(['test in', ' git labci']))"
 
