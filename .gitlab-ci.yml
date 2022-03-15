@@ -9,15 +9,11 @@ stages:
 
 # Set before and after script
 before_script:
-  tags:
-    - "CUDA"
   - echo "Do these things before 'build' and 'test'."
   - git submodule update --init
   - echo "before_script Done."
 
 after_script:
-  tags:
-    - "CUDA"
   - echo "Do these things after 'build and 'test'."
   - echo "after_script Done."
 
