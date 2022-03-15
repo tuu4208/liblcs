@@ -20,6 +20,8 @@ after_script:
 # Build task for project
 build:
   stage: build
+  tags:
+    - "CUDA"
 
   # Run build stage script
   script:
@@ -37,6 +39,8 @@ build:
 # Test task for project
 test_cpp:
   stage: test
+  tags:
+    - "CUDA"
 
   # Run test stage script for c++
   script:
@@ -45,6 +49,8 @@ test_cpp:
 
 test_py:
   stage: test
+  tags:
+    - "CUDA"
 
   # Run test stage script for c++
   script:
@@ -53,6 +59,8 @@ test_py:
 # Deploy task for project
 deploy:
   stage: deploy
+  tags:
+    - "CUDA"
 
   script:
     - echo "Deploy nothing in this project."
@@ -60,6 +68,8 @@ deploy:
 # Production from deploy
 production:
   stage: production
+  tags:
+    - "CUDA"
 
   script:
     - echo "Production from deploy"
